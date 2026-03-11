@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h1>Focus Mode</h1>
+    <p>Maximize your productivity with a Pomodoro session or strict blocking.</p>
+</div>
+
+<div class="panel" style="text-align: center; padding: 4rem 2rem;">
+    <h2>Pomodoro Timer</h2>
+    <p style="color: var(--text-muted); margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">
+        Trigger a 25-minute Pomodoro session. During this time, distractions will trigger alerts much faster.
+    </p>
+    <button id="start-pomodoro" class="btn btn-primary" style="font-size: 1.25rem; padding: 1rem 3rem;">Start 25:00
+        Session</button>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const btn = document.getElementById('start-pomodoro');
+        if (btn && typeof startPomodoro === 'function') {
+            btn.addEventListener('click', startPomodoro);
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,10 @@
+flask
+flask-sqlalchemy
+flask-login
+psycopg2
+psutil
+pygetwindow
+pynput
+pywin32
+python-dotenv
+werkzeug

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h1>Hello, {{ name }} 👋</h1>
+    <p>Here is your productivity overview for today.</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon productive-icon">📈</div>
+        <div class="stat-info">
+            <h3>Productive</h3>
+            <p id="time-productive" class="stat-value">0h 0m</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon distracting-icon">⚠️</div>
+        <div class="stat-info">
+            <h3>Distracting</h3>
+            <p id="time-distracting" class="stat-value">0h 0m</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon idle-icon">☕</div>
+        <div class="stat-info">
+            <h3>Idle</h3>
+            <p id="time-idle" class="stat-value">0h 0m</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon neutral-icon">⚪</div>
+        <div class="stat-info">
+            <h3>Neutral</h3>
+            <p id="time-neutral" class="stat-value">0h 0m</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon focus-icon">🎯</div>
+        <div class="stat-info">
+            <h3>Focus Score</h3>
+            <p id="focus-score" class="stat-value">0%</p>
+        </div>
+    </div>
+</div>
+
+<div class="charts-section">
+    <div class="chart-container">
+        <h3>Activity Breakdown</h3>
+        <canvas id="productivityPieChart"></canvas>
+    </div>
+</div>
+
+<script>
+    // The JS fetching logic will be in script.js, but we trigger the dashboard update here
+    document.addEventListener("DOMContentLoaded", function () {
+        if (typeof updateDashboard === 'function') {
+            updateDashboard();
+            setInterval(updateDashboard, 5000);
+        }
+    });
+</script>
+{% endblock %}

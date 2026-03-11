@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Detector</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    {% if current_user.is_authenticated %}
+    <nav class="sidebar">
+        <div class="logo">
+            <h2>Focus<span>Detector</span></h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('main.dashboard') }}" class="{{ 'active' if request.endpoint == 'main.dashboard' else '' }}">Dashboard</a></li>
+            <li><a href="{{ url_for('main.logs') }}" class="{{ 'active' if request.endpoint == 'main.logs' else '' }}">Activity Logs</a></li>
+            <li><a href="{{ url_for('main.focus') }}" class="{{ 'active' if request.endpoint == 'main.focus' else '' }}">Focus Mode</a></li>
+            <li><a href="{{ url_for('main.settings') }}" class="{{ 'active' if request.endpoint == 'main.settings' else '' }}">Settings</a></li>
+        </ul>
+        <div class="user-info">
+            <span class="username">{{ current_user.name }}</span>
+            <a href="{{ url_for('auth.logout') }}" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+    <main class="content">
+        {% block content %}{% endblock %}
+    </main>
+    {% else %}
+    <main class="auth-content">
+        {% block auth_content %}{% endblock %}
+    </main>
+    {% endif %}
+
+    <div id="pomodoro-overlay" class="hidden">
+        <div class="pomodoro-modal">
+            <h2 id="pomodoro-message">Stay Focused!</h2>
+            <div id="pomodoro-timer">25:00</div>
+            <button id="pomodoro-cancel" class="btn btn-danger">Cancel Timer</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

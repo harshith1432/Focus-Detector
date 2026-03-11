@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+
+# Environment
+.env
+
+# IDEs
+.vscode/
+.idea/
+
+# Debug scripts
+check_db.py
+debug_api.py
+inspect_logs.py

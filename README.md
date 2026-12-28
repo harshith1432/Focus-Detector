@@ -1,5 +1,7 @@
 # Focus Detector 🎯
 
+[![CI](https://github.com/harshith1432/Focus-Detector/actions/workflows/ci.yml/badge.svg)](https://github.com/harshith1432/Focus-Detector/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.12-blue.svg)
+
 Focus Detector is a premium productivity tracking software designed to help you understand where your time goes. It automatically tracks your active window every second and categorizes it into Productive, Distracting, or Neutral activity.
 
 ## ✨ Features
